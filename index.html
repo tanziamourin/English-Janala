@@ -9,17 +9,74 @@
     <!-- Daisyui s -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- font icon cdn  -->
+    <script src="https://kit.fontawesome.com/189cc58fe0.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <nav>
+    <header id="nav" class=" bg-base-200  p-3">
+        <nav class=" w-11/12 mx-auto mt-5 flex justify-between">
             <!-- Navbar -->
+           <div class="flex gap-2">
+                <h1 class="text-xl font-bold">English</h1>
+                <img src="assets/logo.png" alt="">
+                <h1 class="text-xl font-bold">জানালা</h1>
+           </div>
 
+           <div class="space-x-3">
+                <a class="btn btn-outline btn-primary" href="">
+                    <img src="assets/fa-circle-question.png" alt=""> 
+                    FAQ
+                </a>
+                <a class="btn btn-outline btn-primary" href="#learn_section">
+                    <img src="assets/fa-book-open.png" alt="">
+                    Learn
+                </a>
+                <a class="btn btn-outline btn-primary" href="">
+                    <img src="assets/fa-arrow-right-from-bracket.png" alt="">
+                    Logout
+                </a>
+           </div>
         </nav>
     </header>
+    <!-- Hero section -->
+    <section id="hero_section" class=" w-11/12 mx-auto  grid md:grid-cols-2 gap-10">
+        <div class=" p-20 ">
+            <!-- hero content -->
+             <h1 class="text-4xl font-bold mb-10"><span class="text-[#00BCFF]">English</span> is Easy !!</h1>
+             <p class="text-wrap">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+             <form action="" class="mt-5">
+                <input class="my-2 p-1 border-gray-300 px-7  rounded-md" type="text" placeholder="Enter your Name">
+                <br>
+                <input class="my-2 p-1  border-gray-300 px-7  rounded-md" type="password" placeholder="Enter your password">
+                <br>
+                <button class="btn btn-primary mt-2">Get Started</button>
+             </form>
+        </div>
+        <div class="">
+            <!-- Hero image -->
+             <img class="w-[75%]" src="assets/hero-student.png" alt="">
+        </div>
+    </section>
     <main>
-        <section>
-            <!-- Card  -->
+
+        <section id="learn_section">
+            <!-- learn section  -->
+            <div class="text-center mt-10">
+                <h1 class="text-3xl font-bold mb-5"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
+                <div id="learn_btn_container" class="w-11/12 mx-auto flex flex-wrap justify-center gap-2">
+            </div>
+
+           
+                
+                <div id="words_card" class="w-11/12 mx-auto grid lg:grid-cols-3 md:grid-cols-2  gap-5 bg-slate-100 mt-10">
+                
+                </div>
+           
+           
+            
+            
+           </div>
         </section>
         <!-- FAQ =>  -->
         <section>
