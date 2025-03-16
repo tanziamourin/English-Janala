@@ -1,48 +1,102 @@
-
-function learnContainer (){
-    
+function learnContainer() {
     fetch("https://openapi.programming-hero.com/api/levels/all")
-    .then((response) => response.json())
-    .then((data) => displayLearns(data.data));
+        .then((response) => response.json())
+        .then((data) => displayLearns(data.data));
 }
 
-function displayLearns(data){
+function removeActiveClass() {
+    const activebuttons = document.getElementsByClassName("active");
+    for (let btn of activebuttons) {
+        btn.classList.remove("active");
+    }
+}
+
+const loadData = (level_no) => {
+    const url = `https://openapi.programming-hero.com/api/level/${level_no}`;
+    fetch(url)
+        .then((response) => response.json())
+        .then((data) => {
+            removeActiveClass();
+            const clickrButton = document.getElementById(`btn-${level_no}`);
+            clickrButton.classList.add("active");
+            displayWordscard(data.data);
+        });
+}
+
+const loadDetails = (id) => {
+    const url = `https://openapi.programming-hero.com/api/word/${id}`;
+    fetch(url)
+        .then((response) => response.json())
+        .then((data) => displayWordsDetails(data.data));
+}
+
+const displayWordsDetails = (data) => {
+    document.getElementById("word_modal").showModal();
+    const detailsContainer = document.getElementById("details-container");
+    detailsContainer.innerHTML = `
+        <div class="rounded-md shadow-md bg-white p-5">
+            <h1 class="text-2xl font-bold">${data.word} (${data.pronunciation || ' '})</h1>
+            <h2 class="font-bold mt-4">Meaning</h2>
+            <p>${data.meaning || 'অর্থ নেই'}</p>
+            <h2 class="font-bold mt-4">Example</h2>
+            <p>${data.sentence || ' '}</p>
+            <h2 class="font-bold mt-4">সমার্থক শব্দ গুলো</h2>
+            <div class="flex gap-2 mt-2">
+                ${data.synonyms && data.synonyms.length > 0
+                    ? data.synonyms.map(syn => `<button class="bg-gray-200 px-3 py-1 rounded">${syn}</button>`).join('')
+                    : '<p></p>'}
+            </div>
+            <button onclick="document.getElementById('word_modal').close()" class="bg-purple-700 text-white px-4 py-2 rounded mt-5">
+                Complete Learning
+            </button>
+        </div>
+    `;
+}
+
+function displayLearns(data) {
     const learnBtnContainer = document.getElementById("learn_btn_container");
-    for (let lesson of data){
+    learnBtnContainer.innerHTML = "";
+    for (let lesson of data) {
         const dataDiv = document.createElement("div");
-        dataDiv.innerHTML =`
-        <button class="btn btn-outline btn-sm btn-primary">
-        ${lesson.lessonName}
-        </button>
-        `
+        dataDiv.innerHTML = `
+            <button id="btn-${lesson.level_no}" onclick="loadData(${lesson.level_no})" class="btn btn-outline btn-sm btn-primary">
+                ${lesson.lessonName}
+            </button>
+        `;
         learnBtnContainer.appendChild(dataDiv);
-    } 
-    
+}
 }
 
-// meaing card loading 
- function loadWordsCard(){
-    fetch("https://openapi.programming-hero.com/api/level/5")
-    .then((response) => response.json())
-    .then((data) => displayWordscard (data.data));
- }
+// Display word cards
 const displayWordscard = (data) => {
     const wordcard = document.getElementById("words_card");
-    data.forEach(eledment => {
-       const cards = document.createElement("div");
-       cards.innerHTML = `
-                 <div class="rounded-md shadow-md bg-white      gap-5 p-5 mt-5">
-                    <h1 class="text-xl font-bold">${eledment.word}</h1>
-                    <p class="mt-5">Meaning /Pronounciation</p>
-                    <h1 class="text-xl font-bold m-5 text-gray-400">${eledment.meaning}</h1>
-                    <div class="flex justify-between m-5">
-                        <i class="bg-slate-400 p-2 fa-solid fa-circle-info"></i>
-                        <i class="bg-slate-400 p-2 fa-solid fa-volume-high"></i>
-                    </div>
+    wordcard.innerHTML = "";
+    if (data.length == 0) {
+        wordcard.innerHTML = `
+            <div class="col-span-full flex flex-col justify-center items-center py-24">
+                <img class="w-[150px]" src="assets/alert-error.png" alt="">
+                <p class="text-sm m-5 font-light text-gray-400">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+                <h1 class="text-3xl font-bold">নেক্সট Lesson এ যান</h1>
+            </div>
+        `;
+        return;
+    }
+    data.forEach(element => {
+        const cards = document.createElement("div");
+        cards.innerHTML = `
+            <div class="hover:bg-gray-300 cursor-pointer rounded-md shadow-md bg-white gap-5 p-5 mt-5">
+                <h1 class="text-xl font-bold">${element.word}</h1>
+                <p class="mt-5">Meaning / Pronunciation</p>
+                <h1 class="text-3xl font-bold m-5 text-gray-600">${element.meaning}</h1>
+                <div class="flex justify-between m-5">
+                    <i onclick="loadDetails('${element.id}')" class="bg-slate-400 p-2 fa-solid fa-circle-info"></i>
+                    <i class="bg-slate-400 p-2 fa-solid fa-volume-high"></i>
                 </div>
-       `
-       wordcard.append(cards)
+            </div>
+        `;
+        wordcard.append(cards);
     });
 }
- loadWordsCard()
-learnContainer ();
+
+// Initial load
+learnContainer();

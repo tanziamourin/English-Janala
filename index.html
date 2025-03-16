@@ -4,28 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Janala</title>
-    <!-- tailwind css -->
+    <!-- Tailwind CSS -->
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-    <!-- Daisyui s -->
+    <!-- DaisyUI -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <!-- font icon cdn  -->
+    <!-- Bangla Font -->
+    <link href="https://fonts.maateen.me/bangla/font.css" rel="stylesheet">
+    <!-- Font Icon CDN -->
     <script src="https://kit.fontawesome.com/189cc58fe0.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+    font-family: 'Bangla', sans-serif;
+    }
+    html{
+        scroll-behavior: smooth;
+    }
+    .active {
+    background: rgb(54, 102, 191);
+    color: white;
+    }
+    </style>
 </head>
 <body>
-    <header id="nav" class=" bg-base-200  p-3">
-        <nav class=" w-11/12 mx-auto mt-5 flex justify-between">
-            <!-- Navbar -->
-           <div class="flex gap-2">
+    <header id="nav" class="bg-base-200 p-3">
+        <nav class="w-11/12 mx-auto mt-5 flex justify-between">
+            <div class="flex gap-2">
                 <h1 class="text-xl font-bold">English</h1>
                 <img src="assets/logo.png" alt="">
                 <h1 class="text-xl font-bold">জানালা</h1>
-           </div>
-
-           <div class="space-x-3">
-                <a class="btn btn-outline btn-primary" href="">
-                    <img src="assets/fa-circle-question.png" alt=""> 
+            </div>
+            <div class="space-x-3">
+                <a class="btn btn-outline btn-primary" href="#faq-secton">
+                    <img src="assets/fa-circle-question.png" alt="">
                     FAQ
                 </a>
                 <a class="btn btn-outline btn-primary" href="#learn_section">
@@ -36,55 +47,132 @@
                     <img src="assets/fa-arrow-right-from-bracket.png" alt="">
                     Logout
                 </a>
-           </div>
+            </div>
         </nav>
     </header>
-    <!-- Hero section -->
-    <section id="hero_section" class=" w-11/12 mx-auto  grid md:grid-cols-2 gap-10">
-        <div class=" p-20 ">
-            <!-- hero content -->
-             <h1 class="text-4xl font-bold mb-10"><span class="text-[#00BCFF]">English</span> is Easy !!</h1>
-             <p class="text-wrap">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
-             <form action="" class="mt-5">
-                <input class="my-2 p-1 border-gray-300 px-7  rounded-md" type="text" placeholder="Enter your Name">
-                <br>
-                <input class="my-2 p-1  border-gray-300 px-7  rounded-md" type="password" placeholder="Enter your password">
-                <br>
+
+    <section id="hero_section" class="w-11/12 mx-auto grid md:grid-cols-2 gap-10">
+        <div class="p-20">
+            <h1 class="text-4xl font-bold mb-10"><span class="text-[#00BCFF]">English</span> is Easy !!</h1>
+            <p class="text-wrap">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+            <form action="" class="mt-5">
+                <input class="my-2 p-1 border-gray-300 px-7 rounded-md" type="text" placeholder="Enter your Name">
+                <input class="my-2 p-1 border-gray-300 px-7 rounded-md" type="password" placeholder="Enter your password">
                 <button class="btn btn-primary mt-2">Get Started</button>
-             </form>
+            </form>
         </div>
-        <div class="">
-            <!-- Hero image -->
-             <img class="w-[75%]" src="assets/hero-student.png" alt="">
+        <div>
+            <img class="w-[75%]" src="assets/hero-student.png" alt="">
         </div>
     </section>
+
     <main>
-
         <section id="learn_section">
-            <!-- learn section  -->
             <div class="text-center mt-10">
-                <h1 class="text-3xl font-bold mb-5"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
-                <div id="learn_btn_container" class="w-11/12 mx-auto flex flex-wrap justify-center gap-2">
+                <h1 class="text-3xl font-bold mb-10"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
+                <div id="learn_btn_container" class="w-11/12 mx-auto flex flex-wrap justify-center gap-2"></div>
+                <div id="words_card" class="w-11/12 mx-auto grid lg:grid-cols-3 md:grid-cols-2 gap-5 bg-slate-100 mt-10"></div>
             </div>
+        </section>
 
-           
-                
-                <div id="words_card" class="w-11/12 mx-auto grid lg:grid-cols-3 md:grid-cols-2  gap-5 bg-slate-100 mt-10">
-                
+        <dialog id="word_modal" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box">
+                <div id="details-container"></div>
+            </div>
+        </dialog>
+
+        <section id="faq-secton" class="w-11/12 mx-auto">
+            <h1  class="text-3xl font-bold text-center mt-10 mb-10"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
+
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold"> What is the difference between var, let, and const ?</div>
+                <div class="collapse-content text-gray-400 text-sm">
+                    Var:
+                    <ul  class="list-disc pl-5">
+                       
+                       <li>Can be redeclared and updated.</li>
+                       <li>Function-scoped or globally scoped.</li> 
+                       <li>Hoisted with undefined value before declaration.</li>
+                    </ul>
+                    <br>
+                     
+                    Let:
+                    <ul  class="list-disc pl-5">
+                        <li> Cannot be redeclared but can be updated.</li>
+                        <li>Block-scoped (inside { }).</li> 
+                        <li>Not hoisted, so it must be declared before use.</li>
+                     </ul>
+                   
+                    <br>
+                    Const:
+                    <ul  class="list-disc pl-5">
+                        <li> Cannot be redeclared or updated.</li>
+                        <li>Block-scoped.</li> 
+                        <li>Must be assigned a value when declared.</li>
+                     </ul>
+                   
+                    </div>
+              </div>
+
+              <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">What is the difference between map(), forEach(), and filter()?</div>
+                <div class="collapse-content text-gray-400 text-sm">
+                    Map() : Its creates a new array by applying a function to each item. Its  not change the original array and always returns a new array with the same length.
+                    <br>
+                    forEach() : Its loops through each item and performs an action. its Does not return anything .
+                    <br> 
+                    filter() :Its creates a new array with items that pass a condition . Its  not change the original array and  returns a new array.
                 </div>
-           
-           
-            
-            
-           </div>
-        </section>
-        <!-- FAQ =>  -->
-        <section>
+              </div>
 
-        </section>
+              <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">Explain arrow functions and how they are different from regular functions ?</div>
+                <div class="collapse-content text-gray-400 text-sm"><p>
+                    <span class="font-bold">Arrow functions </span>for short, one-line functions and when you want to inherit this.
+                </p>
+                <p>
+                    <span class="font-bold">Regular functions</span> for object methods, constructors, or when you need arguments.
+                </p>
+            </div>
+              </div>
+                <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                    <input type="radio" name="my-accordion-3" />
+                    <div class="collapse-title font-semibold">How to JavaScript Promises work?</div>
+                    <div class="collapse-content text-gray-400 text-sm">In JavaScript, Promises handle asynchronous tasks, like fetching data or waiting for a timer. They act as a placeholder for the result of an operation that hasn’t completed yet.</div>
+                </div>
+                    <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                        <input type="radio" name="my-accordion-3" />
+                        <div class="collapse-title font-semibold">How closures work in JavaScript ?</div>
+                        <div class="collapse-content text-gray-400 text-sm">In JavaScript, a closure happens when a function "remembers" the variables from its outer (parent) scope even after that outer function has finished running..</div>
+              </div>
+            
+            </section>
     </main>
-    <footer>
 
+    <footer class="mt-24 border-t-2 border-gray-200 border-spacing-0">
+        <section class="w-11/12 mx-auto mt-10 mb-10 flex justify-between">
+            <div class="gap-y-5">
+                <div class="flex gap-2">
+                    <h1 class="text-xl font-bold">English</h1>
+                    <img src="assets/logo.png" alt="">
+                    <h1 class="text-xl font-bold">জানালা</h1>
+                </div>
+                <h1 class="text-xl">ইংরেজি শিখুন সহজে</h1>
+                <p class="font-light text-sm">Providing ED-Tech Applications since 2025</p>
+            </div>
+            <div>
+                <p class="font-semibold text-gray-400">FOLLOW US</p>
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <a href="https://www.facebook.com" target="_blank"><img src="assets/fb-thumb.png" alt=""></a>
+                    <a href="https://www.youtube.com" target="_blank"><img src="assets/youtube-thumb.png" alt=""></a>
+                    <a href="https://www.instagram.com" target="_blank"><img src="assets/instagram-thumb.png" alt=""></a>
+                    <a href="https://github.com" target="_blank"><img src="assets/github-thumb.png" alt=""></a>
+                </div>
+            </div>
+        </section>
     </footer>
 
     <script src="index.js"></script>
