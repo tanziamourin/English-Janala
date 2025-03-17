@@ -101,7 +101,7 @@ const displayWordscard = (data) => {
     data.forEach(element => {
         const cards = document.createElement("div");
         cards.innerHTML = `
-            <div class="hover:bg-gray-300 cursor-pointer rounded-md shadow-md bg-white gap-5 ml-4 mr-4 p-5 mt-5">
+            <div class="hover:bg-gray-300 cursor-pointer rounded-md shadow-md bg-white gap-3 ml-4 mr-4 p-5 my-5">
                 <h1 class="text-2xl font-bold">${element.word}</h1>
                 <p class="mt-5">Meaning / Pronunciation</p>
                 <h1 class="text-2xl font-bolder m-5 ">${element.meaning || 'অর্থ নেই' }</h1>
