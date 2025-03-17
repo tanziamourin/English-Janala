@@ -12,6 +12,8 @@ function removeActiveClass() {
 }
 
 const loadData = (level_no) => {
+     // Show the loading spinner
+     document.getElementById('loading-spinner').classList.remove('hidden');
     const url = `https://openapi.programming-hero.com/api/level/${level_no}`;
     fetch(url)
         .then((response) => response.json())
@@ -54,22 +56,36 @@ const displayWordsDetails = (data) => {
 }
 
 function displayLearns(data) {
+    
+
     const learnBtnContainer = document.getElementById("learn_btn_container");
     learnBtnContainer.innerHTML = "";
     for (let lesson of data) {
         const dataDiv = document.createElement("div");
         dataDiv.innerHTML = `
             <button id="btn-${lesson.level_no}" onclick="loadData(${lesson.level_no})" class="btn btn-outline btn-sm btn-primary">
-                ${lesson.lessonName}
+         <img src="assets/fa-book-open.png" alt="Learn" class=""> Lesson-${lesson.level_no}
             </button>
         `;
         learnBtnContainer.appendChild(dataDiv);
+        
+
+    
 }
+
 }
 
 // Display word cards
 const displayWordscard = (data) => {
+    
     const wordcard = document.getElementById("words_card");
+    const defaultCard = document.getElementById("default-card");
+
+    // ✅ Hide default card when words are shown
+
+    if (defaultCard) defaultCard.classList.add('hidden');
+    if (wordcard) wordcard.classList.remove('hidden');
+
     wordcard.innerHTML = "";
     if (data.length == 0) {
         wordcard.innerHTML = `
@@ -79,15 +95,16 @@ const displayWordscard = (data) => {
                 <h1 class="text-3xl font-bold">নেক্সট Lesson এ যান</h1>
             </div>
         `;
+        document.getElementById('loading-spinner').classList.add('hidden');
         return;
     }
     data.forEach(element => {
         const cards = document.createElement("div");
         cards.innerHTML = `
-            <div class="hover:bg-gray-300 cursor-pointer rounded-md shadow-md bg-white gap-5 p-5 mt-5">
-                <h1 class="text-xl font-bold">${element.word}</h1>
+            <div class="hover:bg-gray-300 cursor-pointer rounded-md shadow-md bg-white gap-5 ml-4 p-5 mt-5">
+                <h1 class="text-2xl font-bold">${element.word}</h1>
                 <p class="mt-5">Meaning / Pronunciation</p>
-                <h1 class="text-3xl font-bold m-5 text-gray-600">${element.meaning}</h1>
+                <h1 class="text-2xl font-bolder m-5 ">${element.meaning || 'অর্থ নেই' }</h1>
                 <div class="flex justify-between m-5">
                     <i onclick="loadDetails('${element.id}')" class="bg-slate-400 p-2 fa-solid fa-circle-info"></i>
                     <i class="bg-slate-400 p-2 fa-solid fa-volume-high"></i>
@@ -96,7 +113,74 @@ const displayWordscard = (data) => {
         `;
         wordcard.append(cards);
     });
+    // Hide the loading spinner when the words are displayed
+    document.getElementById('loading-spinner').classList.add('hidden');
 }
+ 
+   
+
+// Show alert card function
+// Login function with SweetAlert2
+function validateLogin(event) {
+    event.preventDefault();  // Prevent the form from submitting
+
+    const name = document.getElementById('name').value;
+    const password = document.getElementById('password').value;
+
+    if (name === "") {
+        Swal.fire({
+            title: "আপনার নাম লিখুন।",
+            icon: "error",
+            draggable: true
+        });
+        return false;  // Prevent form submission
+    }
+
+    if (password === "") {
+        Swal.fire({
+            title: "পাসওয়ার্ড দিন।",
+            icon: "error",
+            draggable: true
+        });
+        return false;  // Prevent form submission
+    }
+
+    if (password !== "123456") {
+        Swal.fire({
+            title: "ভুল পাসওয়ার্ড! আপনার বৈধ পাসওয়ার্ড লিখুন",
+            icon: "error",
+            draggable: true
+        });
+        return false;  // Prevent form submission
+    }
+
+    // Success: Show success message, hide Banner, and display sections
+    Swal.fire({
+        title: "লগইন সফল হয়েছে!",
+        icon: "success",
+        draggable: true
+    });
+
+    document.getElementById('hero_section').classList.add('hidden');
+    document.getElementById('nav').classList.remove('hidden');
+    document.getElementById('learn_section').classList.remove('hidden');
+    document.getElementById('faq-secton').classList.remove('hidden');
+    return true;
+}
+
+// Logout functionality
+function logout(event) {
+    event.preventDefault();
+    // Hide the Navbar, Learn Section, and FAQ Section
+    document.getElementById('nav').classList.add('hidden');
+    document.getElementById('learn_section').classList.add('hidden');
+    document.getElementById('faq-secton').classList.add('hidden');
+    document.getElementById('hero_section').classList.remove('hidden');
+}
+
+// Get Started button click event
+document.getElementById('getStartedButton').addEventListener('click', validateLogin);
+
 
 // Initial load
 learnContainer();

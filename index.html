@@ -9,13 +9,16 @@
     <!-- DaisyUI -->
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Bangla Font -->
     <link href="https://fonts.maateen.me/bangla/font.css" rel="stylesheet">
     <!-- Font Icon CDN -->
     <script src="https://kit.fontawesome.com/189cc58fe0.js" crossorigin="anonymous"></script>
     <style>
-        body {
-    font-family: 'Bangla', sans-serif;
+    body {
+        font-family: 'Bangla', sans-serif;
+        /* font-weight: bolder; */
     }
     html{
         scroll-behavior: smooth;
@@ -27,51 +30,74 @@
     </style>
 </head>
 <body>
-    <header id="nav" class="bg-base-200 p-3">
-        <nav class="w-11/12 mx-auto mt-5 flex justify-between">
-            <div class="flex gap-2">
+    <header id="nav" class="hidden">
+        <nav class="w-11/12 mx-auto fixed top-0 left-0 right-0 bg-base-100 flex justify-between items-center p-3 border-b border-gray-300 bg-opacity-25 z-50">
+            <div class="flex items-center gap-2">
                 <h1 class="text-xl font-bold">English</h1>
-                <img src="assets/logo.png" alt="">
+                <img src="assets/logo.png" alt="Logo" class="h-8">
                 <h1 class="text-xl font-bold">জানালা</h1>
             </div>
             <div class="space-x-3">
                 <a class="btn btn-outline btn-primary" href="#faq-secton">
-                    <img src="assets/fa-circle-question.png" alt="">
+                    <img src="assets/fa-circle-question.png" alt="FAQ" class="">
                     FAQ
                 </a>
                 <a class="btn btn-outline btn-primary" href="#learn_section">
-                    <img src="assets/fa-book-open.png" alt="">
+                    <img src="assets/fa-book-open.png" alt="Learn" class="h">
                     Learn
                 </a>
-                <a class="btn btn-outline btn-primary" href="">
-                    <img src="assets/fa-arrow-right-from-bracket.png" alt="">
+                <a class="btn btn-outline btn-primary" href="" onclick="logout(event)">
+                    <img src="assets/fa-arrow-right-from-bracket.png" alt="Logout" class="">
                     Logout
                 </a>
             </div>
         </nav>
     </header>
+    
 
     <section id="hero_section" class="w-11/12 mx-auto grid md:grid-cols-2 gap-10">
         <div class="p-20">
             <h1 class="text-4xl font-bold mb-10"><span class="text-[#00BCFF]">English</span> is Easy !!</h1>
             <p class="text-wrap">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
-            <form action="" class="mt-5">
-                <input class="my-2 p-1 border-gray-300 px-7 rounded-md" type="text" placeholder="Enter your Name">
-                <input class="my-2 p-1 border-gray-300 px-7 rounded-md" type="password" placeholder="Enter your password">
-                <button class="btn btn-primary mt-2">Get Started</button>
+            <form id="login-form" onsubmit="return validateLogin(event)" class="mt-5 ">
+                <input id="name" class="my-2 p-2  w-[320px] text-sm border-gray-300  rounded-md" type="text" placeholder="Enter your Name" required>
+                <br>
+                <input id="password" class="my-2 p-2  w-[320px] text-sm  border-gray-300  rounded-md" type="password" placeholder="Enter login Code (123456)" required>
+                <br>
+                <button id="getStartedButton" class="btn btn-primary mt-2">Get Started</button>
             </form>
+            
         </div>
         <div>
             <img class="w-[75%]" src="assets/hero-student.png" alt="">
         </div>
     </section>
 
+    <!-- Alert Modal (Initially hidden) -->
+    
+
+
+
+
     <main>
-        <section id="learn_section">
+        <section id="learn_section" class="hidden w-11/12 mx-auto mt-24">
             <div class="text-center mt-10">
                 <h1 class="text-3xl font-bold mb-10"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
+
                 <div id="learn_btn_container" class="w-11/12 mx-auto flex flex-wrap justify-center gap-2"></div>
-                <div id="words_card" class="w-11/12 mx-auto grid lg:grid-cols-3 md:grid-cols-2 gap-5 bg-slate-100 mt-10"></div>
+
+                <div id="default-card" class="col-span-full mt-10 flex flex-col justify-center items-center py-24 bg-gray-200">
+                    <p class="text-sm m-5 font-light text-gray-400">আপনি এখনো কোন Lesson Select করেন </p>
+                    <h1 class="text-3xl font-bold">একটি Lesson Select করুন।</h1>
+                </div>
+
+                <div id="loading-spinner" class="hidden fixed inset-0 flex items-center justify-center  z-50">
+                    <span class="loading loading-spinner loading-md"></span>
+                </div>
+
+                <div id="words_card" class="w-11/12 mx-auto grid lg:grid-cols-3 md:grid-cols-2 gap-5  bg-slate-100 mt-10">
+
+                </div>
             </div>
         </section>
 
@@ -81,7 +107,7 @@
             </div>
         </dialog>
 
-        <section id="faq-secton" class="w-11/12 mx-auto">
+        <section id="faq-secton" class="hidden w-11/12 mx-auto mt-24">
             <h1  class="text-3xl font-bold text-center mt-10 mb-10"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
 
             <div class="collapse collapse-plus bg-base-100 border border-base-300">
