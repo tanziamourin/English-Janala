@@ -37,7 +37,7 @@ const displayWordsDetails = (data) => {
     const detailsContainer = document.getElementById("details-container");
     detailsContainer.innerHTML = `
         <div class="rounded-md shadow-md bg-white p-5">
-            <h1 class="text-2xl font-bold">${data.word} (${data.pronunciation || ' '})</h1>
+            <h1 class="text-2xl font-bold">${data.word} (<i class="fa-solid fa-microphone"></i> ${data.pronunciation || ' '})</h1>
             <h2 class="font-bold mt-4">Meaning</h2>
             <p>${data.meaning || 'অর্থ নেই'}</p>
             <h2 class="font-bold mt-4">Example</h2>
